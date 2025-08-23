@@ -15,11 +15,18 @@ namespace GaussJordanApp
         public Form1()
         {
             InitializeComponent();
+            MostrarPanel(panelMenu);
         }
-
-        public void Prueba()
+        private void MostrarPanel(Panel panelActivo)
         {
-            Console.WriteLine("hola");
+            // Ocultamos todos
+            panelMenu.Visible = false;
+            panelVerificarDatos.Visible = false;
+            panelResultado.Visible = false;
+
+            // Mostramos solo el que nos interesa
+            panelActivo.Visible = true;
+            panelActivo.BringToFront(); 
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -69,6 +76,7 @@ namespace GaussJordanApp
 
                 // Limpiar resultados anteriores
                 txtResultados.Clear();
+                MostrarPanel(panelVerificarDatos);
             }
             else
             {
@@ -112,7 +120,7 @@ namespace GaussJordanApp
                 MessageBox.Show("Por favor, ingrese valores numéricos válidos en todas las celdas.", "Error de formato", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-
+            MostrarPanel(panelResultado);
             // Lógica de Gauss-Jordan 
             for (int h = 0; h < ec; h++)
             {
@@ -206,6 +214,55 @@ namespace GaussJordanApp
 
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
+            // Limpia SOLO el contenido de las celdas
+            foreach (DataGridViewRow row in dgvMatriz.Rows)
+            {
+                foreach (DataGridViewCell cell in row.Cells)
+                {
+                    cell.Value = null; // o "" si prefieres vacío
+                }
+            }
+
+            // Limpia el RichTextBox de resultados
+            txtResultados.Clear();
+
+        }
+
+        private void lblInstrucciones_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblVariables_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void btnVolverMenu_Click(object sender, EventArgs e)
+        {
+            MostrarPanel(panelMenu);
+            // Limpia las celdas del DataGridView
+            dgvMatriz.Rows.Clear();
+            dgvMatriz.Columns.Clear();
+
+            // Limpia el RichTextBox de resultados
+            txtResultados.Clear();
+
+        }
+
+        private void btnVolverMenu1_Click(object sender, EventArgs e)
+        {
+            MostrarPanel(panelMenu);
             // Limpia las celdas del DataGridView
             dgvMatriz.Rows.Clear();
             dgvMatriz.Columns.Clear();

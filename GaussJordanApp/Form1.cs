@@ -17,6 +17,11 @@ namespace GaussJordanApp
             InitializeComponent();
         }
 
+        public void Prueba()
+        {
+            Console.WriteLine("hola");
+        }
+
         private void Form1_Load(object sender, EventArgs e)
         {
             int numVariables = 3;
